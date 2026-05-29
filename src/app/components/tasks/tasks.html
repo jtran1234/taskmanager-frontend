@@ -1,0 +1,56 @@
+<div class="container">
+  <nav class="navbar">
+    <h1>Task Manager</h1>
+    <div class="nav-right">
+      <span>Welcome, {{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="new-task-card">
+      <h2>Add New Task</h2>
+      <div class="form-row">
+        <input
+          type="text"
+          [(ngModel)]="newTask.title"
+          placeholder="Task title"
+          class="form-input"
+        />
+        <input
+          type="text"
+          [(ngModel)]="newTask.description"
+          placeholder="Description (optional)"
+          class="form-input"
+        />
+        <button class="add-btn" (click)="createTask()">Add Task</button>
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <div class="loading" *ngIf="isLoading">Loading tasks...</div>
+
+    <div class="tasks-list" *ngIf="!isLoading">
+      <div *ngIf="tasks.length === 0" class="empty-state">
+        No tasks yet — add one above!
+      </div>
+
+      <div class="task-card" *ngFor="let task of tasks" [class.completed]="task.completed">
+        <div class="task-info">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleComplete(task)"
+            class="checkbox"
+          />
+          <div class="task-text">
+            <h3 [class.strikethrough]="task.completed">{{ task.title }}</h3>
+            <p *ngIf="task.description">{{ task.description }}</p>
+          </div>
+        </div>
+        <button class="delete-btn" (click)="deleteTask(task.id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
